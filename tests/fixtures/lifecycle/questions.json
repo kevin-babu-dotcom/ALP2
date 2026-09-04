@@ -1,0 +1,31 @@
+{
+  "description": "Lifecycle test question index. Full fixtures (solutions + mock AI evaluations) live in questions.ts",
+  "count": 20,
+  "questions": [
+    { "n": 1, "title": "Two Sum", "difficulty": "easy", "quality": "excellent", "topics": ["arrays", "hash-table"] },
+    { "n": 2, "title": "Valid Parentheses", "difficulty": "easy", "quality": "excellent", "topics": ["stack", "strings"] },
+    { "n": 3, "title": "Binary Search", "difficulty": "easy", "quality": "buggy", "topics": ["binary-search", "arrays"] },
+    { "n": 4, "title": "Best Time to Buy and Sell Stock", "difficulty": "easy", "quality": "bruteforce", "topics": ["arrays", "greedy"] },
+    { "n": 5, "title": "Longest Substring Without Repeating Characters", "difficulty": "medium", "quality": "excellent", "topics": ["sliding-window", "hash-table", "strings"] },
+    { "n": 6, "title": "Product of Array Except Self", "difficulty": "medium", "quality": "excellent", "topics": ["arrays", "prefix-sum", "suffix-sum"] },
+    { "n": 7, "title": "Merge Intervals", "difficulty": "medium", "quality": "excellent", "topics": ["intervals", "sorting"] },
+    { "n": 8, "title": "Number of Islands", "difficulty": "medium", "quality": "incorrect", "topics": ["graph", "matrix", "depth-first-search"] },
+    { "n": 9, "title": "Validate Binary Search Tree", "difficulty": "medium", "quality": "excellent", "topics": ["binary-tree", "binary-search-tree", "depth-first-search"] },
+    { "n": 10, "title": "Kth Largest Element in an Array", "difficulty": "medium", "quality": "good", "topics": ["heap", "priority-queue"] },
+    { "n": 11, "title": "Coin Change", "difficulty": "medium", "quality": "excellent", "topics": ["dynamic-programming"] },
+    { "n": 12, "title": "Combination Sum", "difficulty": "medium", "quality": "excellent", "topics": ["backtracking", "recursion"] },
+    { "n": 13, "title": "Course Schedule", "difficulty": "medium", "quality": "excellent", "topics": ["graph", "topological-sort", "cycle-detection"] },
+    { "n": 14, "title": "Longest Increasing Subsequence", "difficulty": "medium", "quality": "suboptimal-space", "topics": ["dynamic-programming", "binary-search"] },
+    { "n": 15, "title": "Trapping Rain Water", "difficulty": "hard", "quality": "excellent", "topics": ["two-pointers", "arrays"] },
+    { "n": 16, "title": "Word Ladder", "difficulty": "hard", "quality": "partial", "topics": ["graph", "breadth-first-search"] },
+    { "n": 17, "title": "Edit Distance", "difficulty": "hard", "quality": "excellent", "topics": ["dynamic-programming", "strings"] },
+    { "n": 18, "title": "Merge k Sorted Lists", "difficulty": "hard", "quality": "excellent", "topics": ["linked-list", "heap"] },
+    { "n": 19, "title": "Largest Rectangle in Histogram", "difficulty": "hard", "quality": "excellent", "topics": ["monotonic-stack"] },
+    { "n": 20, "title": "Median of Two Sorted Arrays", "difficulty": "hard", "quality": "bruteforce", "topics": ["binary-search", "divide-and-conquer"] }
+  ],
+  "duplicate": {
+    "after": 20,
+    "resubmit": "Two Sum",
+    "note": "Cosmetically renamed variables; same problem fingerprint"
+  }
+}
