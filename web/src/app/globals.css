@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --foreground: #111111;
+  --border: #111111;
+
+  /* TinkerHub-derived palette: bold flat pops on white/black, no gradients */
+  --yellow: #ffe816;
+  --gold: #febd2b;
+  --pink: #f79cff;
+  --purple: #5e1db0;
+  --indigo: #5f5ce5;
+  --lime: #c3ff16;
+
+  --dot-color: rgba(17, 17, 17, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-yellow: var(--yellow);
+  --color-gold: var(--gold);
+  --color-pink: var(--pink);
+  --color-purple: var(--purple);
+  --color-indigo: var(--indigo);
+  --color-lime: var(--lime);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-anton);
+  --font-condensed: var(--font-bebas);
+  --font-script: var(--font-instrument-serif);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f0f0f;
+    --surface: #171717;
+    --foreground: #f5f5f0;
+    --border: #f5f5f0;
+    --dot-color: rgba(245, 245, 240, 0.14);
+  }
+}
+
+body {
+  background-color: var(--background);
+  background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* ---------------------------------------------------------------------- */
+/* TinkerHub-derived primitives: condensed display headings, italic serif */
+/* accents, a diagonal marquee ticker, dashed "receipt" dividers, and a   */
+/* black pill nav mark — swapped in for the earlier neo-brutalist set.    */
+/* ---------------------------------------------------------------------- */
+
+@layer components {
+  .display-heading {
+    font-family: var(--font-display), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+  }
+
+  .script-accent {
+    font-family: var(--font-script), serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .condensed-label {
+    font-family: var(--font-condensed), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .pill-mark {
+    display: inline-flex;
+    align-items: center;
+    background: var(--foreground);
+    color: var(--background);
+    font-family: var(--font-condensed), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 999px;
+    padding: 0.4em 1em;
+  }
+
+  .card-paper {
+    background: var(--surface);
+    border: 2px solid var(--border);
+  }
+
+  .dashed-row {
+    border-bottom: 1.5px dashed color-mix(in srgb, var(--border) 35%, transparent);
+  }
+
+  .brutal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--font-condensed), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .brutal-btn:hover:not(:disabled) {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .brutal-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Color variants live in the same layer as .brutal-btn so :hover's higher
+     specificity can still invert them — a Tailwind bg-* utility would win
+     over :hover regardless of specificity since utilities load in a later
+     cascade layer. */
+  /* Bright accent backgrounds always need dark ink, in both color schemes —
+     hardcode #111 rather than var(--foreground), which flips to cream in
+     dark mode and would wash out against yellow/lime/pink. */
+  .brutal-btn--yellow {
+    background: var(--yellow);
+    color: #111111;
+  }
+
+  .brutal-btn--lime {
+    background: var(--lime);
+    color: #111111;
+  }
+
+  .brutal-btn--pink {
+    background: var(--pink);
+    color: #111111;
+  }
+
+  .brutal-btn--surface {
+    background: var(--surface);
+    color: var(--foreground);
+  }
+
+  .brutal-input {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--foreground);
+    border-radius: 999px;
+    transition: box-shadow 120ms ease;
+  }
+
+  .brutal-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--foreground) 15%, transparent);
+  }
+
+  textarea.brutal-input,
+  select.brutal-input {
+    border-radius: 0.75rem;
+  }
+
+  .brutal-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--font-condensed), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Diagonal scrolling ticker band, TinkerHub's rotated marquee strip. */
+  .ticker {
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+    background: var(--yellow);
+    /* Always dark ink on the yellow band, in both color schemes. */
+    color: #111111;
+  }
+
+  .ticker__track {
+    display: inline-flex;
+    width: max-content;
+    animation: ticker-scroll 22s linear infinite;
+  }
+
+  .ticker__item {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-script), serif;
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  @keyframes ticker-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__track {
+      animation: none;
+    }
+  }
+}
